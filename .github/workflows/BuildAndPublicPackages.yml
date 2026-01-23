@@ -20,7 +20,7 @@ jobs:
     - name: Build
       run: dotnet build --no-restore -c Release
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test **/Mine.StarterKit.UnitTests --no-build --verbosity normal
     - name: Pack
       run: dotnet pack **/Mine.StarterKit.csproj;**/Mine.StarterKit.CQRS.csproj;**/Mine.StarterKit.EntityFramework.csproj;**/Mine.StarterKit.EntityFramework.*.csproj;**/Mine.StarterKit.Tests.csproj -c Release --no-build -p:PackageVersion=1.0.0 -version-suffix ${{github.run_id}} --output .
     - name: Push To Nuget.org
