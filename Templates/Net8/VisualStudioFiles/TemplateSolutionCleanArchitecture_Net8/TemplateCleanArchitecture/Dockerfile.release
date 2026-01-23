@@ -1,0 +1,30 @@
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+
+ARG binariesSource
+ARG buildid
+ARG buildnumber
+ARG buildcommit
+
+# Copie du bootstrapper DogStatsD afin de remonter les métriques à Datadog
+# Voir: https://docs.datadoghq.com/serverless/azure_container_apps
+COPY --from=datadog/serverless-init:1 / /app/
+RUN chmod +x /app/dotnet.sh && /app/dotnet.sh
+
+USER $APP_UID
+WORKDIR /app
+
+COPY $binariesSource /app/
+
+# Variable injectée au build-time, qui permettent de tracer dans les logs
+# l'origine du build de l'application
+ENV DatadogAdditionalTags__BuildId $buildid
+ENV DatadogAdditionalTags__BuildNumber $buildnumber
+ENV DatadogAdditionalTags__BuildCommit $buildcommit
+ENV DD_GIT_COMMIT_SHA $buildcommit
+ENV DD_VERSION $buildid
+ENV Serilog__Properties__dd_version $buildid
+
+ENV ASPNETCORE_URLS="http://*:80"
+
+ENTRYPOINT ["/app/datadog-init"]
+CMD ["dotnet", "$ext_safeprojectname$.dll"]

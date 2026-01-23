@@ -1,0 +1,29 @@
+<VSTemplate Version="3.0.0" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" Type="Project">
+	<TemplateData>
+		<Name>TemplateCleanArchitecture.Domain</Name>
+		<Description>&lt;Aucune description disponible&gt;</Description>
+		<ProjectType>CSharp</ProjectType>
+		<ProjectSubType>
+		</ProjectSubType>
+		<SortOrder>1000</SortOrder>
+		<CreateNewFolder>true</CreateNewFolder>
+		<DefaultName>TemplateCleanArchitecture.Domain</DefaultName>
+		<ProvideDefaultName>true</ProvideDefaultName>
+		<LocationField>Enabled</LocationField>
+		<EnableLocationBrowseButton>true</EnableLocationBrowseButton>
+		<CreateInPlace>true</CreateInPlace>
+		<Icon>__TemplateIcon.ico</Icon>
+		<Hidden>true</Hidden>	
+	</TemplateData>
+	<TemplateContent>
+		<Project TargetFileName="TemplateCleanArchitecture.Infrastructure.csproj" File="TemplateCleanArchitecture.Infrastructure.csproj" ReplaceParameters="true">
+			<Folder Name="Context" TargetFolderName="Context">
+				<ProjectItem ReplaceParameters="true" TargetFileName="DomainContext.cs">DomainContext.cs</ProjectItem>
+			</Folder>
+			<Folder Name="Repositories" TargetFolderName="Repositories">
+				<ProjectItem ReplaceParameters="true" TargetFileName="DomainEntityRepository.cs">DomainEntityRepository.cs</ProjectItem>
+			</Folder>
+			<ProjectItem ReplaceParameters="true" TargetFileName="DomainProvider.cs">DomainProvider.cs</ProjectItem>
+		</Project>
+	</TemplateContent>
+</VSTemplate>
