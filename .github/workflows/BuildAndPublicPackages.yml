@@ -22,4 +22,4 @@ jobs:
         dotnet test tests/Mine.StarterKit.UnitTests/Mine.StarterKit.UnitTests.csproj --configuration Release --verbosity normal 
     - name: Push To Nuget.org
       working-directory: ./artifacts
-      run: dotnet nuget push "*.nupkg" --api-key ${{secrets.minestarterkit_nuget_apikey}} --source https://api.nuget.org/v3/index.json
+      run: dotnet nuget push "*.nupkg" --api-key ${{secrets.minestarterkit_nuget_apikey}} --source https://api.nuget.org/v3/index.json --skip-duplicate
