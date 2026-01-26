@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Mine.StarterKit.EntityFramework;
+using Mine.StarterKit.Extensions;
 
 namespace Mine.StarterKit.UnitTests
 {

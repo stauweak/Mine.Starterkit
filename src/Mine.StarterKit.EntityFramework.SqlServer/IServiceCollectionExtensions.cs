@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Mine.StarterKit.EntityFramework.SqlServer;
 
-namespace Microsoft.Extensions.DependencyInjection
+namespace Mine.StarterKit.EntityFramework.SqlServer
 {
     public static class IServiceCollectionExtensions
     {

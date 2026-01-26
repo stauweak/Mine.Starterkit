@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-namespace Microsoft.Extensions.DependencyInjection
+namespace Mine.StarterKit.EntityFramework.PostgreSQL
 {
     public static class IServiceCollectionExtensions
     {

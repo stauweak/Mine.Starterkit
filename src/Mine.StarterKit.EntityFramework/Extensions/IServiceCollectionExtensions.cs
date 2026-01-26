@@ -1,7 +1,8 @@
 ﻿using Mine.StarterKit.EntityFramework;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Microsoft.Extensions.DependencyInjection
+namespace Mine.StarterKit.EntityFramework.Extensions
 {
     public static class IServiceCollectionExtensions
     {

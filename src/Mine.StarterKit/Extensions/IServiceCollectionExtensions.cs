@@ -1,8 +1,7 @@
-﻿using Mine.StarterKit;
-using Mine.StarterKit.Extensions;
+﻿using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
-namespace Microsoft.Extensions.DependencyInjection
+namespace Mine.StarterKit.Extensions
 {
     public static class IServiceCollectionExtensions
     {
@@ -26,7 +25,7 @@ namespace Microsoft.Extensions.DependencyInjection
         /// </summary>
         /// <param name="services"><see cref="IServiceCollection"/></param>
         /// <param name="assemblyNames">Nom des assembly à chargées spécifiquement pour enregistrement des types qui ne sont pas encore chargé par JIT
-        /// à utiliser essentiellement lorsque l'on utilise pas <see cref="Mine.StarterKit.EntityFramework"/></param>
+        /// à utiliser essentiellement lorsque l'on utilise pas <see cref="StarterKit.EntityFramework"/></param>
         /// <returns><see cref="IServiceCollection"/></returns>
         [Obsolete("Ne faites pas ça, je vous en prie. Avec EntityFramework ça charge tout bien comme il faut.")]
         public static IServiceCollection AddStarterKitContracts(this IServiceCollection services, AssemblyName[] assemblyNames)
