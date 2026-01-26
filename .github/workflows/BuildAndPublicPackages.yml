@@ -14,12 +14,14 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
-    - name: Restore dependencies
-      run: dotnet restore
-    - name: Test
-      run: dotnet test tests/Mine.StarterKit.UnitTests/Mine.StarterKit.UnitTests.csproj --verbosity normal
-    - name: Build
-      run: dotnet build Mine.StarterKit.sln --no-restore --verbosity normal --output .
+        dotnet-version: 10.0.x
+    - name: Build & Test solution
+      shell: bash
+      working-directory: ./src
+      run: |
+        mkdir artifacts
+        dotnet build --configuration Release --output artifacts
+        dotnet test tests/Mine.StarterKit.UnitTests/Mine.StarterKit.UnitTests.csproj --configuration Release --verbosity normal 
     - name: Push To Nuget.org
+      working-directory: ./src/artifacts
       run: dotnet nuget push "*.nupkg" --api-key ${{secrets.minestarterkit_nuget_apikey}} --source https://api.nuget.org/v3/index.json
