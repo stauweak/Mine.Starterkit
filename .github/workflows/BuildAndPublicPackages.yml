@@ -20,7 +20,7 @@ jobs:
       working-directory: ./src
       run: |
         mkdir artifacts
-        dotnet build --configuration Release --output artifacts
+        dotnet build Mine.StarterKit.sln --configuration Release --output artifacts
         dotnet test tests/Mine.StarterKit.UnitTests/Mine.StarterKit.UnitTests.csproj --configuration Release --verbosity normal 
     - name: Push To Nuget.org
       working-directory: ./src/artifacts
