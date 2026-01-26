@@ -20,6 +20,14 @@ jobs:
     - name: Test
       run: dotnet test tests/Mine.StarterKit.UnitTests/Mine.StarterKit.UnitTests.csproj --verbosity normal
     - name: Pack
-      run: dotnet pack **/Mine.StarterKit.csproj;**/Mine.StarterKit.CQRS.csproj;**/Mine.StarterKit.EntityFramework.csproj;**/Mine.StarterKit.EntityFramework.*.csproj;**/Mine.StarterKit.Tests.csproj -c Release -p:PackageVersion=1.0.0 -version-suffix ${{github.run_id}} --output .
+      run: |
+         dotnet pack **/Mine.StarterKit.csproj \
+                **/Mine.StarterKit.CQRS.csproj \
+                **/Mine.StarterKit.EntityFramework.csproj \
+                **/Mine.StarterKit.EntityFramework.*.csproj \
+                **/Mine.StarterKit.Tests.csproj \
+                -c Release \
+                -p:PackageVersion=1.0.${{ github.run_id }} \
+                --output .
     - name: Push To Nuget.org
       run: dotnet nuget push "*.nupkg" --api-key ${{secrets.minestarterkit_nuget_apikey}} --source https://api.nuget.org/v3/index.json
